@@ -1,0 +1,25 @@
+services:
+  musica-db:
+    image: mysql:9.3.0
+    container_name: musica-db
+    restart: always
+    environment:
+      TZ: America/Sao_Paulo
+      MYSQL_ROOT_PASSWORD: admin123
+      MYSQL_USER: docker
+      MYSQL_PASSWORD: admin123
+      MYSQL_DATABASE: radio_db
+    ports:
+      - 3308:3306
+    volumes:
+      - musica_db_data:/var/lib/mysql
+    networks:
+      - musica-network
+
+volumes:
+  musica_db_data:
+
+networks:
+  musica-network:
+    name: musica-network
+    driver: bridge
