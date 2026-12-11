@@ -2,7 +2,7 @@ server:
   port: 8081
 spring:
   profiles:
-    active: dev
+    active: prod
   security:
     oauth2:
       resourceserver:
@@ -32,3 +32,7 @@ spring:
     database-platform: org.hibernate.dialect.MySQLDialect
     show-sql: true
     open-in-view: false
+keycloak:
+  token-uri: http://localhost:8080/realms/meu-realm/protocol/openid-connect/token
+  client-id: angular-client
+  client-secret: ""

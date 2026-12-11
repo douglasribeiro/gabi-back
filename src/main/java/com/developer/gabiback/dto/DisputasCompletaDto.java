@@ -1,19 +1,17 @@
 package com.developer.gabiback.dto;
 
-import com.developer.gabiback.entity.BaseEntity;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import com.developer.gabiback.entity.Disputas;
 import com.developer.gabiback.entity.StatusDisputa;
-import com.developer.gabiback.util.MoneyConverter;
-import com.opencsv.bean.CsvBindByPosition;
-import com.opencsv.bean.CsvCustomBindByPosition;
-import com.opencsv.bean.CsvDate;
-import jakarta.persistence.*;
+
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -41,7 +39,8 @@ public class DisputasCompletaDto {
     private String nickUltimoComentario;
     private String observacao;
     private String classificacao;
-    private LocalDateTime acompanhamento;
+    private LocalDate acompanhamento;
+    private String codigoRastreio;
 
     public DisputasCompletaDto(Disputas disputas){
         setId(disputas.getId());
@@ -64,5 +63,6 @@ public class DisputasCompletaDto {
         setClassificacao(disputas.getClassificacao());
         setAcompanhamento(disputas.getAcompanhamento());
         setStatus(disputas.getStatus());
+        setCodigoRastreio(disputas.getCodigoRastreio());
     }
 }

@@ -1,15 +1,26 @@
 package com.developer.gabiback.entity;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+
 import com.developer.gabiback.dto.DisputasDto;
-import jakarta.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Data
@@ -44,10 +55,12 @@ public class Disputas extends BaseEntity{
     private LocalDateTime dataUltimoComentario; //"Data Ult Coment";
     private String nomeUltimoComentario; //"Nome Ult Coment";
     private String nickUltimoComentario; //"Nick Ult Coment"
-    private String codigoRastreio;
+    private String codigoRastreio; //Código de Rastreio
+    @Size(max = 2000, message = "O campo deve ter no máximo 2000 caracteres")
+    @Column(length = 2000)
     private String observacao;
     private String classificacao;
-    private LocalDateTime acompanhamento;
+    private LocalDate acompanhamento;
 
     public Disputas(DisputasDto disputasDto){
         setDataCompra(disputasDto.getDataCompra()); //0
@@ -69,6 +82,6 @@ public class Disputas extends BaseEntity{
         setObservacao(disputasDto.getObservacao());
         setClassificacao(disputasDto.getClassificacao());
         setAcompanhamento(disputasDto.getAcompanhamento());
-        setCodigoRastreio(disputasDto.getCodigoRastreio());
+        setCodigoRastreio(disputasDto.getCodigoRastreio());;
     }
 }

@@ -21,7 +21,7 @@ import java.time.temporal.ChronoField;
 @Data
 public class Filtro {
 
-    private StatusDisputa status;
+    private String status;
     //@JsonFormat(pattern = "yyyy-MM-dd[ HH:mm:ss][ 'T'HH:mm:ss]")
     @JsonDeserialize(using = FlexibleLocalDateTimeDeserializer.class)
     private LocalDateTime dataCompra;
@@ -35,12 +35,12 @@ public class Filtro {
     private String emailComprador;
     //@JsonFormat(pattern = "yyyy-MM-dd[ HH:mm:ss][ 'T'HH:mm:ss]")
     @JsonDeserialize(using = FlexibleLocalDateTimeDeserializer.class)
-    private LocalDateTime dataPrimeiroComentario;
+    private LocalDateTime dtPrimComent;
     private String nomePrimeiroComentario;
     private String nickPrimeiroComentario;
     //@JsonFormat(pattern = "yyyy-MM-dd[ HH:mm:ss][ 'T'HH:mm:ss]")
     @JsonDeserialize(using = FlexibleLocalDateTimeDeserializer.class)
-    private LocalDateTime dataUltimoComentario;
+    private LocalDateTime dtUltComent;
     private String nomeUltimoComentario;
     private String nickUltimoComentario;
     private String observacao;
