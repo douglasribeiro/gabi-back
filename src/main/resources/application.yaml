@@ -1,5 +1,8 @@
 server:
   port: 8081
+auditoria:
+  retencao:
+    dias: 120
 spring:
   profiles:
     active: prod

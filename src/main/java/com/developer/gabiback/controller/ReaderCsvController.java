@@ -3,6 +3,7 @@ package com.developer.gabiback.controller;
 import com.developer.gabiback.dto.AlterarStatusRequest;
 import com.developer.gabiback.dto.DisputasCompletaDto;
 import com.developer.gabiback.entity.Filtro;
+import com.developer.gabiback.log.LogAuditoria;
 import com.developer.gabiback.service.KeycloakAuthService;
 import com.developer.gabiback.service.ReadServiceImpl;
 import com.developer.gabiback.dto.DisputasDto;
@@ -33,8 +34,20 @@ public class ReaderCsvController {
         log.info("O serviço de leitura do arquivo CSV esta no ar.");
         return "O serviço de leitura do arquivo CSV esta no ar.";
     }
+    
+    @GetMapping("/usuario-logado")
+    public String getUsuarioLogado(@AuthenticationPrincipal Jwt jwt) {
+        // Retorna o login/username (ex: "joao.silva")
+        String username = jwt.getClaimAsString("preferred_username");
+        
+        // Retorna o nome completo (ex: "João da Silva")
+        String nomeCompleto = jwt.getClaimAsString("name");
+
+        return "Login: " + username + " | Nome: " + nomeCompleto;
+    }
 
     @PostMapping
+    @LogAuditoria(acao = "Lista de disputas com filtro " )
     public ResponseEntity<List<DisputasCompletaDto>> getListFilter(@RequestBody Filtro filtro){
         List<DisputasCompletaDto> lista = readService.getListFilter(filtro);
         return ResponseEntity.ok(lista);
@@ -47,6 +60,7 @@ public class ReaderCsvController {
 //    }
 
     @GetMapping
+    @LogAuditoria(acao = "Lista completa de disputas.")
     public ResponseEntity<List<DisputasCompletaDto>> getList(
             @RequestParam(defaultValue = "id") String orderBy,
             @RequestParam(defaultValue = "ASC") String direction) {
@@ -55,12 +69,14 @@ public class ReaderCsvController {
     }
 
     @PostMapping("/upload")
+    @LogAuditoria(acao = "Uploaad de arquivo CSV")
     public ResponseEntity<List<DisputasDto>> fazerUploadCSV(@RequestParam("file") MultipartFile file) {
 
         return ResponseEntity.ok(readService.readCsv(file));
     }
     
     @PatchMapping("/{id}/status")
+    @LogAuditoria(acao = "Alteração de status ")
     public ResponseEntity<?> alterarStatus(
             @PathVariable Long id,
             @RequestBody AlterarStatusRequest request,
@@ -78,6 +94,7 @@ public class ReaderCsvController {
     }
 
     @PatchMapping("/{id}")
+    @LogAuditoria(acao = "Alteração de disputas.")
     public ResponseEntity<?> alterarDisputa(
             @PathVariable Long id,
             @RequestBody DisputasDto disputadto) {
